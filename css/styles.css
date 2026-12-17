@@ -2377,3 +2377,23 @@ input[type="checkbox"] {
 .embed-full .section-subtitle {
     display: none;
 }
+
+@media (max-width: 759px) {
+    .embed-full .legend {
+        overflow: hidden;
+    }
+
+    .embed-full #market-legend {
+        min-width: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .embed-full .legend-item {
+        min-width: 0;
+    }
+
+    .embed-full .legend-label {
+        font-size: 0.72em;
+        overflow-wrap: anywhere;
+    }
+}
