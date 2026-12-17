@@ -45,6 +45,8 @@ class CountryModal {
     // can end up off-screen. Open it next to the click and ask the host page to scroll to it.
     positionForIframe() {
         if (window.parent === window) return;
+        // Tabbed embed has a fixed-size frame: the modal is centred by CSS instead
+        if (document.documentElement.classList.contains('embed-full')) return;
         const content = this.modal.querySelector('.modal-content');
         const clickY = window.streacsLastClickY || 0;
         const top = Math.max(10, clickY - 120);

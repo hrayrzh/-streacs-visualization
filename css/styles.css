@@ -2267,3 +2267,25 @@ input[type="checkbox"] {
 .embed-full.is-fullscreen .embed-tabs__btn--fullscreen-only {
     display: inline-block;
 }
+
+/* Tabbed embed: the country modal is centred and never taller than the frame;
+   only its content scrolls, not the whole overlay */
+@media (min-width: 760px) {
+    .embed-full .modal {
+        overflow: hidden;
+    }
+
+    .embed-full .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    .embed-full .modal-content {
+        margin: 0 !important;
+        max-height: calc(100vh - 32px) !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}

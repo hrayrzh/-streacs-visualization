@@ -509,8 +509,15 @@ class ArmeniaMarketIntelligence {
                             <strong>Value:</strong> <span style="color: #4fc3f7; font-size: 1.1em;">${formattedValue} kWh</span>
                         </div>
                     `;
-                    tooltip.style.left = (event.pageX + 10) + 'px';
-                    tooltip.style.top = (event.pageY - 28) + 'px';
+                    // Keep the tooltip inside the visible window (no clipping, no page scroll)
+                    tooltip.style.position = 'fixed';
+                    const tipW = tooltip.offsetWidth, tipH = tooltip.offsetHeight;
+                    let left = event.clientX + 12;
+                    let top = event.clientY - 28;
+                    if (left + tipW > window.innerWidth - 8) left = event.clientX - tipW - 12;
+                    if (top + tipH > window.innerHeight - 8) top = window.innerHeight - tipH - 8;
+                    tooltip.style.left = Math.max(8, left) + 'px';
+                    tooltip.style.top = Math.max(8, top) + 'px';
                 })
                 .on('mouseout', () => {
                     // Reset opacity and stroke
