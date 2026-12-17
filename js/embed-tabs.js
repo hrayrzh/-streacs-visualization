@@ -11,8 +11,8 @@
         { id: 'armenia', label: 'Armenia' },
         { id: 'intel', label: 'Armenia Market Data' },
         { id: 'compare', label: 'Compare Countries' },
-        { id: 'scenarios', label: 'Scenarios' },
-        { id: 'about', label: 'About' }
+        { id: 'scenarios', label: 'Scenarios' }
+        // About (team, partners, EU funding) is shown on the host page below the iframe
     ];
 
     let intelInitialized = false;
