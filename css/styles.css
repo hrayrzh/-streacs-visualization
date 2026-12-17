@@ -1835,7 +1835,7 @@ input[type="checkbox"] {
 
 .embed-tabs__open {
     flex-shrink: 0;
-    margin-left: auto;
+    margin-left: 8px;
     padding: 10px 8px;
     font-size: 0.9em;
     font-weight: 500;
@@ -2227,4 +2227,34 @@ input[type="checkbox"] {
     .embed-full[data-tab="about"] .footer-team .container {
         padding: 0 32px;
     }
+}
+
+.embed-tabs__fullscreen {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 8px 12px;
+    font-family: var(--font-body);
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--brand-dark);
+    background: #eef5f1;
+    border: 1px solid #cfe3d8;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.embed-tabs__fullscreen:hover {
+    background: var(--brand-dark);
+    color: #ffffff;
+}
+
+.embed-tabs__fullscreen + .embed-tabs__open {
+    margin-left: 8px;
+}
+
+/* In full screen the background must be painted (otherwise it is black) */
+.embed-full:fullscreen,
+.embed-full:-webkit-full-screen {
+    background: #ffffff;
 }

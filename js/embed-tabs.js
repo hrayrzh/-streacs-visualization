@@ -86,6 +86,16 @@
             bar.appendChild(btn);
         });
 
+        // Fullscreen toggle (falls back to a new tab where fullscreen is not available)
+        const full = document.createElement('button');
+        full.type = 'button';
+        full.className = 'embed-tabs__fullscreen';
+        full.addEventListener('click', toggleFullscreen);
+        bar.appendChild(full);
+        updateFullscreenLabel(full);
+        document.addEventListener('fullscreenchange', () => updateFullscreenLabel(full));
+        document.addEventListener('webkitfullscreenchange', () => updateFullscreenLabel(full));
+
         const open = document.createElement('a');
         open.className = 'embed-tabs__open';
         open.href = './';
@@ -96,6 +106,38 @@
 
         document.body.insertBefore(bar, document.body.firstChild);
     }
+
+    function fullscreenElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+
+    function updateFullscreenLabel(btn) {
+        const on = !!fullscreenElement();
+        btn.innerHTML = on ? '&#10005; Exit full screen' : '&#x26F6; Full screen';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    function toggleFullscreen() {
+        const el = document.documentElement;
+        if (fullscreenElement()) {
+            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            return;
+        }
+        const request = el.requestFullscreen || el.webkitRequestFullscreen;
+        const enabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+        if (request && enabled) {
+            request.call(el).catch(() => window.open('./', '_blank', 'noopener'));
+        } else {
+            window.open('./', '_blank', 'noopener');
+        }
+    }
+
+    // Entering or leaving full screen changes the frame size: re-fit the map
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(fitMap, 150);
+    });
 
     // Charts fill their box (the box height comes from the fixed iframe layout)
     if (window.Chart) {
