@@ -196,6 +196,8 @@ class ArmeniaAnalysis {
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
+                // Flatter chart in the tabbed embed so the tab fits the fixed iframe height
+                aspectRatio: document.documentElement.classList.contains('embed-full') ? 3 : 2,
                 interaction: {
                     mode: 'index',
                     intersect: false

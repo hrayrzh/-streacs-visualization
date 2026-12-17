@@ -1760,3 +1760,125 @@ input[type="checkbox"] {
 .embed-full .panel:first-of-type {
     margin-top: 0;
 }
+
+/* ===== Full embed: tabbed layout (js/embed-tabs.js) ===== */
+.embed-full main > section {
+    display: none !important;
+}
+
+.embed-full[data-tab="global"] #global-panel,
+.embed-full[data-tab="armenia"] #armenia-focus,
+.embed-full[data-tab="intel"] #armenia-market-intelligence,
+.embed-full[data-tab="compare"] #benchmarking,
+.embed-full[data-tab="scenarios"] #predictive {
+    display: block !important;
+}
+
+.embed-full .main-footer {
+    display: none;
+    margin-top: 0;
+}
+
+.embed-full[data-tab="about"] .main-footer {
+    display: block;
+}
+
+.embed-full .panel {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 20px 24px;
+}
+
+.embed-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px 0;
+    background: #ffffff;
+    border-bottom: 3px solid transparent;
+    border-image: var(--brand-gradient) 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.embed-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.embed-tabs__btn {
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 0.95em;
+    font-weight: 500;
+    color: #3d5a50;
+    background: transparent;
+    border: none;
+    border-radius: 6px 6px 0 0;
+    padding: 10px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.embed-tabs__btn:hover {
+    background: #eef5f1;
+    color: var(--brand-dark);
+}
+
+.embed-tabs__btn.is-active {
+    background: var(--brand-dark);
+    color: #ffffff;
+}
+
+.embed-tabs__open {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 10px 8px;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--brand-mid-dark);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.embed-tabs__open:hover {
+    text-decoration: underline;
+}
+
+/* Compact sections inside the tabbed embed (the tab names replace section titles) */
+.embed-full main > section > h2 {
+    display: none;
+}
+
+.embed-full .legend {
+    margin-top: 12px;
+    padding: 12px;
+}
+
+.embed-full .legend h3 {
+    font-size: 1em;
+    margin: 0;
+}
+
+.embed-full #market-legend {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.embed-full .legend-item {
+    padding: 4px 6px;
+    gap: 8px;
+}
+
+.embed-full .legend-color {
+    width: 22px;
+    height: 14px;
+}
+
+.embed-full .legend-label {
+    font-size: 0.82em;
+}
