@@ -28,6 +28,8 @@
         if (!w || !h) return;
         const land = map.svg.selectAll('path').data().filter(f => f && f.properties && f.properties.name !== 'Antarctica');
         if (!land.length) return;
+        // Antarctica carries no market data and wastes space in the compact frame
+        map.svg.selectAll('path').filter(f => f && f.properties && f.properties.name === 'Antarctica').style('display', 'none');
         map.svg.attr('width', w).attr('height', h);
         map.projection.fitExtent([[6, 6], [w - 6, h - 6]], { type: 'FeatureCollection', features: land });
         map.svg.selectAll('path').attr('d', map.path);

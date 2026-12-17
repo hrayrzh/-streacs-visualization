@@ -2289,3 +2289,91 @@ input[type="checkbox"] {
         overscroll-behavior: contain;
     }
 }
+
+/* ===== Tabbed embed on phones (< 760px): normal scrolling, compact pieces ===== */
+@media (max-width: 759px) {
+    .embed-tabs {
+        padding: 6px 8px 0;
+        gap: 2px;
+    }
+
+    .embed-tabs__btn {
+        font-size: 0.82em;
+        padding: 8px 10px;
+    }
+
+    .embed-tabs__fullscreen {
+        font-size: 0.8em;
+        padding: 6px 8px;
+    }
+
+    .embed-tabs__open {
+        font-size: 0.8em;
+        padding: 8px 4px;
+    }
+
+    .embed-full #world-map {
+        height: auto;
+        aspect-ratio: 1.55;
+        min-height: 0;
+    }
+
+    .embed-full #world-map svg {
+        display: block;
+    }
+
+    .embed-full main > section {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 759px) {
+    /* Charts in the embed fill their box, so the box needs a height on phones */
+    .embed-full .embed-chart-box {
+        position: relative;
+        height: 260px;
+    }
+
+    .embed-full .timeline-controls {
+        padding: 10px 12px;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .embed-full .legend {
+        margin-top: 10px;
+        padding: 10px;
+    }
+
+    .embed-full .legend h3 {
+        display: none;
+    }
+
+    .embed-full #market-legend {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        margin-top: 0;
+    }
+
+    .embed-full .legend-item {
+        padding: 4px 6px;
+        gap: 6px;
+    }
+
+    .embed-full .legend-color {
+        width: 16px;
+        height: 12px;
+        flex-shrink: 0;
+    }
+
+    .embed-full .legend-label {
+        font-size: 0.75em;
+        line-height: 1.25;
+    }
+}
+
+/* Tabs replace the in-page navigation buttons in the embed (all widths) */
+.embed-full .navigation-buttons,
+.embed-full .section-subtitle {
+    display: none;
+}
