@@ -96,6 +96,16 @@ class WorldMap {
 
             const countries = topojson.feature(world, world.objects.countries);
 
+            // Tabbed embed: fit the whole map (without Antarctica) into the available box
+            if (document.documentElement.classList.contains('embed-full')) {
+                const box = document.getElementById(this.containerId);
+                const w = box.clientWidth, h = box.clientHeight;
+                if (w > 0 && h > 0) {
+                    const land = { type: 'FeatureCollection', features: countries.features.filter(f => f.properties.name !== 'Antarctica') };
+                    this.projection.fitExtent([[6, 6], [w - 6, h - 6]], land);
+                }
+            }
+
             this.svg.selectAll('path')
                 .data(countries.features)
                 .enter()

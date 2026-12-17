@@ -387,7 +387,10 @@ class ArmeniaMarketIntelligence {
             const isMobile = this.isMobile;
             const isVerySmall = this.isVerySmall;
 
-            const margin = isVerySmall
+            const isEmbed = document.documentElement.classList.contains('embed-full');
+            const margin = isEmbed
+                ? {top: 82, right: 20, bottom: 58, left: 230}
+                : isVerySmall
                 ? {top: 60, right: 80, bottom: 40, left: 120}
                 : (isMobile ? {top: 80, right: 100, bottom: 50, left: 180} : {top: 100, right: 150, bottom: 60, left: 250});
 
@@ -396,10 +399,21 @@ class ArmeniaMarketIntelligence {
             const width = 24 * cellWidth; // 24 hours
             const height = companies.length * cellHeight; // companies
 
-            const svg = d3.select('#aex-surplus-heatmap')
+            const svgRoot = d3.select('#aex-surplus-heatmap')
                 .append('svg')
                 .attr('width', width + margin.left + margin.right)
-                .attr('height', height + margin.top + margin.bottom)
+                .attr('height', height + margin.top + margin.bottom);
+
+            // Tabbed embed: scale the heatmap to fit its box instead of growing the page
+            if (document.documentElement.classList.contains('embed-full')) {
+                svgRoot
+                    .attr('viewBox', `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+                    .attr('preserveAspectRatio', 'xMidYMid meet')
+                    .attr('width', '100%')
+                    .attr('height', '100%');
+            }
+
+            const svg = svgRoot
                 .append('g')
                 .attr('transform', `translate(${margin.left},${margin.top})`);
 

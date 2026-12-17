@@ -1882,3 +1882,349 @@ input[type="checkbox"] {
 .embed-full .legend-label {
     font-size: 0.82em;
 }
+
+/* ===== Full embed: every tab fits the iframe exactly (no page scroll, no empty space) ===== */
+.embed-chart-box {
+    position: relative;
+}
+
+@media (min-width: 760px) {
+    .embed-full,
+    .embed-full body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .embed-full body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .embed-full .embed-tabs {
+        flex: 0 0 auto;
+    }
+
+    .embed-full main.container {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .embed-full main > section {
+        flex: 1 1 auto;
+        min-height: 0;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 18px;
+        overflow: hidden;
+    }
+
+    .embed-full[data-tab="global"] #global-panel,
+    .embed-full[data-tab="armenia"] #armenia-focus,
+    .embed-full[data-tab="intel"] #armenia-market-intelligence,
+    .embed-full[data-tab="compare"] #benchmarking,
+    .embed-full[data-tab="scenarios"] #predictive {
+        display: flex !important;
+    }
+
+    .embed-full .chart-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        margin: 0;
+        padding: 12px 14px;
+        overflow: hidden;
+    }
+
+    .embed-full .chart-container h3 {
+        font-size: 1em;
+        margin: 0 0 6px;
+    }
+
+    .embed-full .embed-chart-box {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .embed-full .navigation-buttons,
+    .embed-full .section-subtitle {
+        display: none;
+    }
+
+    /* World Map: controls, map filling the rest, compact legend */
+    .embed-full .timeline-controls {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 10px 16px;
+    }
+
+    .embed-full #world-map {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+        margin: 0;
+    }
+
+    .embed-full #world-map svg {
+        display: block;
+    }
+
+    .embed-full .legend,
+    .embed-full #lib-legend {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 8px 12px;
+    }
+
+    .embed-full .legend h3,
+    .embed-full .lib-legend__title,
+    .embed-full .lib-legend__note {
+        display: none;
+    }
+
+    .embed-full #market-legend {
+        grid-template-columns: repeat(5, 1fr);
+        margin-top: 0;
+    }
+
+    /* Armenia: two charts on top, combined chart below */
+    .embed-full .armenia-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .embed-full #armenia-timeline {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        font-size: 0.9em;
+    }
+
+    .embed-full .timeline-event {
+        margin-bottom: 8px;
+    }
+
+    /* Market data: price chart on top, heatmap fills the rest */
+    .embed-full #armenia-market-intelligence > .chart-container:nth-of-type(1) {
+        flex: 0 0 40%;
+    }
+
+    .embed-full #armenia-market-intelligence > .chart-container:nth-of-type(2) {
+        flex: 1 1 auto;
+    }
+
+    .embed-full .chart-header {
+        margin-bottom: 4px;
+    }
+
+    .embed-full #aex-surplus-heatmap {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+    }
+
+    .embed-full #aex-surplus-heatmap svg {
+        display: block;
+    }
+
+    /* Compare: country list on the left, charts on the right */
+    .embed-full #benchmarking {
+        display: none;
+    }
+
+    .embed-full[data-tab="compare"] #benchmarking {
+        display: grid !important;
+        grid-template-columns: 300px 1fr;
+        grid-template-rows: 100%;
+        gap: 14px;
+    }
+
+    .embed-full .comparison-controls {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        margin: 0;
+        padding: 12px;
+    }
+
+    .embed-full .country-selector {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .embed-full #country-checkboxes {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .embed-full #compare-btn {
+        flex: 0 0 auto;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    .embed-full .comparison-charts {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        min-height: 0;
+        margin: 0;
+    }
+
+    /* Scenarios: two charts side by side, metrics in one row below */
+    .embed-full .scenario-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .embed-full .scenario-legend,
+    .embed-full .scenario-info {
+        flex: 0 0 auto;
+        margin-top: 8px;
+        padding: 8px 12px;
+        font-size: 0.85em;
+    }
+
+    .embed-full .metrics-box {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin: 0;
+        padding: 10px 16px;
+    }
+
+    .embed-full .metrics-box h3 {
+        margin: 0;
+        font-size: 1em;
+    }
+
+    .embed-full .metrics-grid {
+        display: flex;
+        gap: 16px;
+        margin: 0;
+    }
+
+    .embed-full .metric {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 6px 14px;
+    }
+
+    .embed-full .metric span {
+        font-size: 1.3em;
+    }
+
+    /* About: team, partners and funding centred in the frame */
+    .embed-full[data-tab="about"] .main-footer {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .embed-full[data-tab="about"] main.container {
+        display: none;
+    }
+
+    .embed-full[data-tab="about"] .footer-team {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media (min-width: 760px) {
+    .embed-full #country-checkboxes {
+        gap: 0;
+        padding: 6px 10px;
+    }
+
+    .embed-full #country-checkboxes > * {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        margin: 0;
+    }
+}
+
+@media (min-width: 760px) {
+    .embed-full .metrics-box {
+        grid-column: 1 / -1;
+    }
+}
+
+/* About this portal + research team, side by side */
+.footer-team__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-team__people .footer-team__list {
+    grid-template-columns: 1fr;
+}
+
+.footer-about p {
+    color: #3d5a50;
+    margin-bottom: 12px;
+}
+
+.footer-about__data {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: var(--text-color);
+    font-size: 0.92em;
+}
+
+.footer-about__data li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+}
+
+.footer-about__data li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand-mid);
+}
+
+@media (max-width: 768px) {
+    .footer-team__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (min-width: 760px) {
+    .embed-full[data-tab="about"] .footer-team .container {
+        padding: 0 32px;
+    }
+}

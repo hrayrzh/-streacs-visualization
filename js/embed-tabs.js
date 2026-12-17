@@ -17,6 +17,29 @@
 
     let intelInitialized = false;
 
+    // Re-fit the world map to the space left after the controls and legend are laid out
+    function fitMap() {
+        const map = window.worldMap;
+        const box = document.getElementById('world-map');
+        if (!map || !map.svg || !map.projection || !box || box.offsetParent === null) return;
+        const w = box.clientWidth, h = box.clientHeight;
+        if (!w || !h) return;
+        const land = map.svg.selectAll('path').data().filter(f => f && f.properties && f.properties.name !== 'Antarctica');
+        if (!land.length) return;
+        map.svg.attr('width', w).attr('height', h);
+        map.projection.fitExtent([[6, 6], [w - 6, h - 6]], { type: 'FeatureCollection', features: land });
+        map.svg.selectAll('path').attr('d', map.path);
+    }
+
+    // The map is built asynchronously: fit it once it exists
+    function fitMapWhenReady(tries = 0) {
+        if (window.worldMap && window.worldMap.svg && window.worldMap.svg.selectAll('path').size() > 0) {
+            fitMap();
+        } else if (tries < 60) {
+            setTimeout(() => fitMapWhenReady(tries + 1), 250);
+        }
+    }
+
     function showTab(id) {
         root.dataset.tab = id;
         document.querySelectorAll('.embed-tabs__btn').forEach(btn => {
@@ -34,6 +57,7 @@
         // Charts created while their tab was hidden have zero size: re-measure and redraw them
         requestAnimationFrame(() => {
             window.dispatchEvent(new Event('resize'));
+            if (id === 'global') fitMap();
             if (window.Chart && Chart.instances) {
                 Object.values(Chart.instances).forEach(chart => {
                     if (chart.canvas && chart.canvas.offsetParent !== null) {
@@ -73,9 +97,32 @@
         document.body.insertBefore(bar, document.body.firstChild);
     }
 
+    // Charts fill their box (the box height comes from the fixed iframe layout)
+    if (window.Chart) {
+        Chart.register({
+            id: 'streacsEmbedFill',
+            beforeInit(chart) {
+                chart.options.maintainAspectRatio = false;
+            }
+        });
+    }
+
+    // Wrap every chart canvas in a box that can stretch inside the layout
+    function wrapCanvases() {
+        document.querySelectorAll('main canvas').forEach(canvas => {
+            if (canvas.parentElement.classList.contains('embed-chart-box')) return;
+            const box = document.createElement('div');
+            box.className = 'embed-chart-box';
+            canvas.parentNode.insertBefore(box, canvas);
+            box.appendChild(canvas);
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+        wrapCanvases();
         buildTabBar();
         showTab('global');
+        fitMapWhenReady();
 
         // Existing in-page buttons switch tabs instead of swapping sections
         const toIntel = document.getElementById('show-market-intelligence');
