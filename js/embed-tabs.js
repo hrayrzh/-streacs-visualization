@@ -11,8 +11,10 @@
         { id: 'armenia', label: 'Armenia' },
         { id: 'intel', label: 'Armenia Market Data' },
         { id: 'compare', label: 'Compare Countries' },
-        { id: 'scenarios', label: 'Scenarios' }
-        // About (team, partners, EU funding) is shown on the host page below the iframe
+        { id: 'scenarios', label: 'Scenarios' },
+        // About (team, partners, EU funding) is shown on the host page below the iframe,
+        // so inside the iframe this tab appears only in full screen
+        { id: 'about', label: 'About', fullscreenOnly: true }
     ];
 
     let intelInitialized = false;
@@ -81,6 +83,7 @@
             btn.className = 'embed-tabs__btn';
             btn.dataset.tab = tab.id;
             btn.setAttribute('role', 'tab');
+            if (tab.fullscreenOnly) btn.classList.add('embed-tabs__btn--fullscreen-only');
             btn.textContent = tab.label;
             btn.addEventListener('click', () => showTab(tab.id));
             bar.appendChild(btn);
@@ -115,6 +118,9 @@
         const on = !!fullscreenElement();
         btn.innerHTML = on ? '&#10005; Exit full screen' : '&#x26F6; Full screen';
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        root.classList.toggle('is-fullscreen', on);
+        // Leaving full screen while on a full-screen-only tab: go back to the map
+        if (!on && root.dataset.tab === 'about') showTab('global');
     }
 
     function toggleFullscreen() {
