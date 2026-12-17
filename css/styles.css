@@ -14,14 +14,25 @@
     --color-4b: #2c7bb6; /* Retail full - Deep Blue */
     --color-none: #cccccc; /* No data - Gray */
 
+    /* STREACS brand (Brand Guidelines 2024) */
+    --brand-dark: #063527;
+    --brand-light: #9cf7b3;
+    --brand-mid: #1f9e7f;      /* teal from the logo gradient */
+    --brand-mid-dark: #167a62;
+    --brand-gradient: linear-gradient(90deg, #9cf7b3 0%, #1f9e7f 50%, #063527 100%);
+
+    /* Font: Roboto, the same font as the host site ace.aua.am */
+    --font-heading: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
     /* UI Colors */
-    --primary-color: #2c3e50;
-    --secondary-color: #3498db;
+    --primary-color: var(--brand-dark);
+    --secondary-color: var(--brand-mid);
     --accent-color: #e74c3c;
-    --background: #f5f7fa;
+    --background: #f3f7f5;
     --card-bg: #ffffff;
-    --text-color: #2c3e50;
-    --border-color: #e1e8ed;
+    --text-color: #1d2b26;
+    --border-color: #dfe8e3;
 }
 
 * {
@@ -31,7 +42,7 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body);
     background-color: var(--background);
     color: var(--text-color);
     line-height: 1.6;
@@ -45,20 +56,60 @@ body {
 
 /* Header */
 .main-header {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
-    padding: 30px 0;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background: #ffffff;
+    color: var(--brand-dark);
+    padding: 22px 0 20px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(6, 53, 39, 0.06);
+}
+
+.main-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background: var(--brand-gradient);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.brand {
+    flex-shrink: 0;
+    display: block;
+    line-height: 0;
+}
+
+.brand-logo {
+    height: 72px;
+    width: auto;
+}
+
+.header-text {
+    border-left: 1px solid var(--border-color);
+    padding-left: 32px;
 }
 
 .main-header h1 {
-    font-size: 2.5em;
-    margin-bottom: 10px;
+    font-family: var(--font-heading);
+    font-size: 2em;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
 }
 
 .subtitle {
-    font-size: 1.1em;
-    opacity: 0.9;
+    font-size: 1.05em;
+    color: #3d5a50;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
 }
 
 /* Panels */
@@ -138,7 +189,7 @@ body {
 }
 
 #play-btn:hover {
-    background: #2980b9;
+    background: var(--brand-mid-dark);
 }
 
 /* Map Mode Toggle */
@@ -510,7 +561,7 @@ body {
 }
 
 .btn-primary:hover {
-    background: #2980b9;
+    background: var(--brand-mid-dark);
 }
 
 .comparison-charts {
@@ -670,16 +721,46 @@ body {
 
 /* Footer */
 .main-footer {
-    background: var(--primary-color);
-    color: white;
-    padding: 30px 0;
     margin-top: 50px;
     text-align: center;
 }
 
-.main-footer p {
-    margin: 5px 0;
+.footer-funding {
+    background: #ffffff;
+    border-top: 1px solid var(--border-color);
+    padding: 28px 0 24px;
+}
+
+.footer-partners {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    display: block;
+    margin: 0 auto 18px;
+}
+
+.footer-disclaimer {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 0.85em;
+    color: #4a5c55;
+    line-height: 1.5;
+}
+
+.footer-bottom {
+    background: var(--brand-dark);
+    color: #ffffff;
+    padding: 18px 0;
+}
+
+.footer-bottom p {
+    margin: 4px 0;
     opacity: 0.9;
+    font-size: 0.9em;
+}
+
+.footer-bottom a {
+    color: var(--brand-light);
 }
 
 /* Responsive Design */
@@ -890,7 +971,7 @@ body {
     top: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--brand-dark);
     color: white;
     padding: 10px 15px;
     text-align: center;
@@ -971,8 +1052,8 @@ body {
 
 .country-search-input:focus {
     outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(31, 158, 127, 0.15);
 }
 
 .country-search-input::placeholder {
@@ -1021,7 +1102,7 @@ body {
 
 .btn-secondary {
     padding: 12px 24px;
-    background: #3498db;
+    background: var(--secondary-color);
     color: white;
     border: none;
     border-radius: 5px;
@@ -1031,7 +1112,7 @@ body {
 }
 
 .btn-secondary:hover {
-    background: #2980b9;
+    background: var(--brand-mid-dark);
 }
 
 /* Responsive adjustments for Market Intelligence */
@@ -1506,4 +1587,176 @@ body {
         width: 20px;
         height: 20px;
     }
+}
+
+/* ===== STREACS branding: responsive header ===== */
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .brand-logo {
+        height: 52px;
+    }
+
+    .header-text {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .main-header h1 {
+        font-size: 1.5em;
+    }
+
+    .footer-disclaimer {
+        font-size: 0.8em;
+    }
+}
+
+/* ===== Embed mode (?embed=map) ===== */
+.embed-bar {
+    display: none;
+}
+
+.embed-map body {
+    background: #ffffff;
+}
+
+.embed-map .main-header,
+.embed-map .rotate-banner,
+.embed-map main > section:not(#global-panel),
+.embed-map .main-footer {
+    display: none !important;
+}
+
+.embed-map .embed-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background: #ffffff;
+    border-bottom: 3px solid transparent;
+    border-image: var(--brand-gradient) 1;
+}
+
+.embed-map .embed-bar-logo {
+    height: 34px;
+    width: auto;
+}
+
+.embed-map .embed-bar-link {
+    font-weight: 600;
+    font-size: 0.95em;
+    color: #ffffff;
+    background: var(--brand-dark);
+    padding: 7px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.embed-map .embed-bar-link:hover {
+    background: var(--brand-mid-dark);
+}
+
+.embed-map main.container {
+    max-width: none;
+    padding: 0 12px;
+}
+
+.embed-map #global-panel {
+    margin: 12px 0;
+    padding: 16px;
+    box-shadow: none;
+}
+
+/* Brand accent for native controls (sliders, checkboxes) */
+input[type="range"],
+input[type="checkbox"] {
+    accent-color: var(--brand-mid);
+}
+
+/* ===== Research team & developer credit ===== */
+.footer-team {
+    background: #ffffff;
+    border-top: 1px solid var(--border-color);
+    padding: 32px 0 8px;
+    text-align: left;
+}
+
+.footer-team__title {
+    font-size: 1.3em;
+    color: var(--brand-dark);
+    margin-bottom: 8px;
+}
+
+.footer-team__project {
+    color: #3d5a50;
+    margin-bottom: 16px;
+    max-width: 900px;
+}
+
+.footer-team__project a {
+    color: var(--brand-mid-dark);
+}
+
+.footer-team__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 40px;
+}
+
+.footer-team__list dt {
+    font-weight: 700;
+    font-size: 0.8em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-mid-dark);
+    margin-bottom: 4px;
+}
+
+.footer-team__list dd {
+    margin: 0;
+    color: var(--text-color);
+}
+
+.footer-team + .footer-funding {
+    border-top: none;
+}
+
+.footer-bottom a.footer-credit {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-bottom a.footer-credit:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .footer-team__list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Full embed (?embed=full): whole portal inside a host page ===== */
+.embed-full .main-header,
+.embed-full .rotate-banner {
+    display: none !important;
+}
+
+.embed-full body {
+    background: #ffffff;
+}
+
+.embed-full main.container {
+    max-width: none;
+    padding: 0;
+}
+
+.embed-full .panel:first-of-type {
+    margin-top: 0;
 }

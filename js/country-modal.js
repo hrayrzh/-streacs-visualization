@@ -33,11 +33,24 @@ class CountryModal {
         this.modal.classList.remove('hidden');
         this.modal.classList.add('active');
         document.body.style.overflow = 'hidden';
+        this.positionForIframe();
 
         // Load data after modal is visible (300ms delay for CSS transition)
         setTimeout(() => {
             this.loadCountryData(countryName);
         }, 300);
+    }
+
+    // Inside an iframe the "viewport" is the whole (tall) iframe, so a centered modal
+    // can end up off-screen. Open it next to the click and ask the host page to scroll to it.
+    positionForIframe() {
+        if (window.parent === window) return;
+        const content = this.modal.querySelector('.modal-content');
+        const clickY = window.streacsLastClickY || 0;
+        const top = Math.max(10, clickY - 120);
+        content.style.marginTop = top + 'px';
+        content.style.maxHeight = '640px';
+        window.parent.postMessage({ type: 'streacs-scroll-to', top }, '*');
     }
 
     hide() {

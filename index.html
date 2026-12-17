@@ -4,6 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STREACS - Global Power Market Evolution & VRE Integration</title>
+    <meta name="description" content="Interactive portal of the EU-funded STREACS project: power market structures of 230 economies (1989-2024), solar and wind growth, and an Armenia case study with power exchange data.">
+
+    <meta name="author" content="Hrayr Zohrabyan">
+    <link rel="author" href="https://hrayrzh.com">
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "STREACS Power Market & Renewables Portal",
+        "url": "https://hrayrzh.github.io/-streacs-visualization/",
+        "description": "Interactive portal of the EU-funded STREACS project: power market structures of 230 economies (1989-2024), solar and wind growth, and an Armenia case study with power exchange data.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "creator": {
+            "@type": "Person",
+            "name": "Hrayr Zohrabyan",
+            "url": "https://hrayrzh.com"
+        },
+        "contributor": [
+            {"@type": "Person", "name": "Tigran Gnuni"},
+            {"@type": "Person", "name": "Armen Danielian"},
+            {"@type": "Person", "name": "Amy Fahy"},
+            {"@type": "Person", "name": "Fabiano Pallonetto"},
+            {"@type": "Person", "name": "Njdeh Andriazian"},
+            {"@type": "Person", "name": "Dalita A. Avanesyan"},
+            {"@type": "Person", "name": "Mikayel Rafaelyan"},
+            {"@type": "Person", "name": "Maria Saponjyan"},
+            {"@type": "Person", "name": "Romik Avoyan"}
+        ],
+        "funder": {"@type": "Organization", "name": "European Union (Horizon Europe)"},
+        "provider": {"@type": "Organization", "name": "AUA Acopian Center for the Environment", "url": "https://ace.aua.am/projects/streacs/"}
+    }
+    </script>
+
+    <!-- Embed mode (?embed=map): set before render to avoid a flash of the full page -->
+    <script>
+        if (/[?&]embed=map\b/.test(location.search)) {
+            document.documentElement.classList.add('embed-map');
+        } else if (/[?&]embed=full\b/.test(location.search)) {
+            document.documentElement.classList.add('embed-full');
+        }
+    </script>
 
     <!-- D3.js for map and interactive visualizations -->
     <script src="https://d3js.org/d3.v7.min.js"></script>
@@ -12,17 +58,33 @@
     <!-- Chart.js for line and area charts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
+    <!-- Font: Roboto, same as ace.aua.am -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+
     <!-- Custom styles -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <!-- Header -->
     <header class="main-header">
-        <div class="container">
-            <h1>STREACS Project</h1>
-            <p class="subtitle">Global Power Market Liberalization & Variable Renewable Energy Integration</p>
+        <div class="container header-inner">
+            <a class="brand" href="https://ace.aua.am/projects/streacs/" target="_blank" rel="noopener">
+                <img class="brand-logo" src="assets/img/streacs-logo.png" alt="STREACS - Strengthening Energy Transition Research in Armenia">
+            </a>
+            <div class="header-text">
+                <h1>Power Market &amp; Renewables Portal</h1>
+                <p class="subtitle">Global power market liberalization and variable renewable energy integration</p>
+            </div>
         </div>
     </header>
+
+    <!-- Compact bar shown only in embed mode -->
+    <div class="embed-bar">
+        <img class="embed-bar-logo" src="assets/img/streacs-logo.png" alt="STREACS">
+        <a class="embed-bar-link" href="./" target="_blank" rel="noopener">Open the full portal &#8599;</a>
+    </div>
 
     <!-- Rotate suggestion banner for mobile portrait -->
     <div class="rotate-banner">
@@ -325,9 +387,41 @@
 
     <!-- Footer -->
     <footer class="main-footer">
-        <div class="container">
-            <p>STREACS Project - Power Market Liberalization & VRE Integration Analysis</p>
-            <p>Data sources: World Bank, National Energy Regulators, Our World in Data</p>
+        <div class="footer-team">
+            <div class="container">
+                <h2 class="footer-team__title">Research Team</h2>
+                <p class="footer-team__project">
+                    Part of the STREACS research project
+                    <a href="https://ace.aua.am/projects/streacs/research-projects/electricity-market-liberalization-under-high-vre/" target="_blank" rel="noopener"><em>Assessing the Challenges of Electricity Market Liberalization Transition: Capacity, Cost-Benefit Analysis, and Security of Supply in the Armenian Context</em></a>
+                </p>
+                <dl class="footer-team__list">
+                    <div>
+                        <dt>Supervisors</dt>
+                        <dd>Tigran&nbsp;Gnuni, Armen&nbsp;Danielian, Amy&nbsp;Fahy, Fabiano&nbsp;Pallonetto</dd>
+                    </div>
+                    <div>
+                        <dt>Researchers</dt>
+                        <dd>Njdeh&nbsp;Andriazian, Dalita&nbsp;A.&nbsp;Avanesyan, Mikayel&nbsp;Rafaelyan, Maria&nbsp;Saponjyan, Hrayr&nbsp;Zohrabyan, Romik&nbsp;Avoyan</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+        <div class="footer-funding">
+            <div class="container">
+                <img class="footer-partners" src="assets/img/streacs-partners-eu.png"
+                     alt="STREACS consortium: AUA Acopian Center for the Environment, National Polytechnic University of Armenia, Scientific Research Institute of Energy, Maynooth University, University of Campania Luigi Vanvitelli, University of Genoa, Artemat. Funded by the European Union.">
+                <p class="footer-disclaimer">
+                    Funded by the European Union. Views and opinions expressed are however those of the author(s) only
+                    and do not necessarily reflect those of the European Union or the granting authority.
+                    Neither the European Union nor the granting authority can be held responsible for them.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>Developed within the <a href="https://ace.aua.am/projects/streacs/" target="_blank" rel="noopener">STREACS project</a> (Horizon Europe, 2024-2027) &middot; Website by <a class="footer-credit" href="https://hrayrzh.com" target="_blank" rel="noopener" title="Website by Hrayr Zohrabyan">Hrayr Zohrabyan</a></p>
+                <p>Data sources: World Bank, Our World in Data / Ember, PSRC Armenia, Armenian Energy Exchange (AEX)</p>
+            </div>
         </div>
     </footer>
 

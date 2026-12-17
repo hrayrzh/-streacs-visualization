@@ -23,6 +23,14 @@ class STREACSApp {
             await window.worldMap.initialize();
             console.log('✓ World map initialized');
 
+            // Embed mode: only the map (and country profiles) are needed
+            if (document.documentElement.classList.contains('embed-map')) {
+                this.initialized = true;
+                this.reportEmbedHeight();
+                console.log('✓ STREACS embed (map) ready');
+                return;
+            }
+
             window.armeniaAnalysis = new ArmeniaAnalysis();
             window.armeniaAnalysis.initialize();
             console.log('✓ Armenia analysis initialized');
@@ -40,6 +48,7 @@ class STREACSApp {
             console.log('✓ Armenia Market Intelligence initialized');
 
             this.initialized = true;
+            this.reportEmbedHeight();
             console.log('✓ STREACS Application ready!');
 
             // Add welcome message
@@ -49,6 +58,21 @@ class STREACSApp {
             console.error('Error initializing application:', error);
             this.showError(error);
         }
+    }
+
+    // Embed mode: tell the host page our height so the iframe can fit without inner scrolling
+    reportEmbedHeight() {
+        if (window.parent === window) return;
+        let last = 0;
+        const send = () => {
+            const height = Math.ceil(document.documentElement.scrollHeight);
+            if (height !== last) {
+                last = height;
+                window.parent.postMessage({ type: 'streacs-embed-height', height }, '*');
+            }
+        };
+        new ResizeObserver(send).observe(document.body);
+        send();
     }
 
     showLoading() {
@@ -102,6 +126,11 @@ class STREACSApp {
         `);
     }
 }
+
+// Remember the last click position (used to place the country modal inside iframes)
+document.addEventListener('click', (event) => {
+    window.streacsLastClickY = event.clientY;
+}, true);
 
 // Initialize application when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {

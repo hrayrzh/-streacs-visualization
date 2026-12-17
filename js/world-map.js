@@ -204,7 +204,7 @@ class WorldMap {
 
     onCountryHover(event, countryData) {
         d3.select(event.target)
-            .attr('stroke', '#2c3e50')
+            .attr('stroke', '#063527')
             .attr('stroke-width', 2);
     }
 

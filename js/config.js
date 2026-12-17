@@ -64,7 +64,7 @@ const CONFIG = {
 
     // Chart colors
     chartColors: {
-        primary: '#3498db',
+        primary: '#1f9e7f',
         secondary: '#2ecc71',
         accent: '#e74c3c',
         warning: '#f39c12',
